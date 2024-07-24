@@ -16,7 +16,8 @@ source.get_position_encoding_kind = function()
 end
 
 function source:get_keyword_pattern()
-  return [[#]]
+  -- Match '#' followed by word characters
+  return [[\#\w*]]
 end
 
 function source:complete(_, callback)
