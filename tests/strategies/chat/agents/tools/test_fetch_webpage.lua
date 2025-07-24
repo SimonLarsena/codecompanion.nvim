@@ -80,7 +80,7 @@ T["fetches webpage content successfully"] = function()
 
     -- Execute the real agent with real tool
     agent:execute(chat, { tool_call })
-    vim.wait(500) -- Give time for async operations
+    vim.wait(200) -- Give time for async operations
   ]])
 
   local messages = child.lua_get("chat.messages")
@@ -89,9 +89,9 @@ T["fetches webpage content successfully"] = function()
   end, messages)[1]
 
   -- Match the actual output format
-  h.expect_contains('<fetchWebpageTool url="https://example.com">', tool_message.content)
+  h.expect_contains('<attachment url="https://example.com">', tool_message.content)
   h.expect_contains("Hello World content", tool_message.content)
-  h.expect_contains("</fetchWebpageTool>", tool_message.content)
+  h.expect_contains("</attachment>", tool_message.content)
 end
 
 return T
